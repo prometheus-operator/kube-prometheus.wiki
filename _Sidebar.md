@@ -1,3 +1,3 @@
-[Home](https://github.com/prometheus-operator/kube-prometheus/wiki)
-[Runbooks](https://github.com/prometheus-operator/kube-prometheus/wiki/Runbooks)
-  [KubeSchedulerDown](https://github.com/prometheus-operator/kube-prometheus/wiki/KubeSchedulerDown)
+* [Home](https://github.com/prometheus-operator/kube-prometheus/wiki)
+* [Runbooks](https://github.com/prometheus-operator/kube-prometheus/wiki/Runbooks)
+  * [KubeSchedulerDown](https://github.com/prometheus-operator/kube-prometheus/wiki/KubeSchedulerDown)
