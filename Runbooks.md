@@ -1,4 +1,2 @@
-List of [runbooks](https://en.wikipedia.org/wiki/Runbook) for alerts shipped with kube-prometheus stack.
+[runbooks](https://en.wikipedia.org/wiki/Runbook) for alerts shipped with kube-prometheus stack are available in sidebar.
 
-Alerts:
-- [KubeSchedulerDown]()
