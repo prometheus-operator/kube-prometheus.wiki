@@ -1,4 +1,4 @@
-# PrometheusTargetScapesDuplicate
+# PrometheusOutOfOrderTimestamps
 
 ## Meaning
 
