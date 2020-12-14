@@ -19,7 +19,6 @@ Name:              alertmanager-main
 Namespace:         monitoring
 ...
 Endpoints:         10.128.2.3:9095,10.129.2.5:9095,10.131.0.44:9095
-```
 
 $ kubectl get pod -o wide | grep alertmanager-main
 
