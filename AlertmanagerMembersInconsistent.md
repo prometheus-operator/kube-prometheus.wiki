@@ -6,8 +6,6 @@ At least one of alertmanager cluster members cannot be found.
 
 ## Impact
 
-A filesystem running completely full is obviously very bad for any process in need to write to the filesystem. But even before a filesystem runs completely full, performance is usually degrading.
-
 ## Diagnosis
 
 Check if IP addresses discovered by alertmanager cluster are the same ones as in alertmanager Service. Following example show possible inconsistency in Endpoint IP addresses:
