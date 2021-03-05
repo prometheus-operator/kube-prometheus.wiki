@@ -2,26 +2,21 @@
 The overall availability of your Kubernetes cluster isn't guaranteed anymore.  
 There may be **too many errors** returned by the APIServer and/or **responses take too long** for guarantee proper reconciliation.
 
+**This is always important; the only deciding factor is how urgent it is at the current rate**
+
 ## Critical
 
 First check the labels `long` and `short`.
 
-If `long: 1h` and `short: 5m` the error budget is gone in **less than ~2 days** at this rate.  
-You should fix the problem as soon as possible!  
-
-If `long: 6h` and `short: 30m` the error budget is gone in **less than ~5 days** at this rate.  
-This depends on your situation. Generally it's best to track this down now but not super urgent just yet.
+* `long: 1h` and `short: 5m`: less than **~2 days** -- You should fix the problem as soon as possible!  
+* `long: 6h` and `short: 30m`: less than **~5 days** -- Track this down now but no immediate fix required.
 
 ## Warning
 
 First check the labels `long` and `short`.
 
-If `long: 1d` and `short: 2h` the error budget is gone in **less than ~10 days** at this rate.  
-This is problematic in the long run. You should take a look in the next 24-48 hours.
-
-If `long: 3d` and `short: 6h` the error budget is gone in **less than ~30 days** (the entire window of the error budget) at this rate.  
-This means that at the end of the next 30 days there won't be any error budget left at this rate.  
-It's fine to leave this over the weekend and have someone take a look in the coming days at working hours.  
+* `long: 1d` and `short: 2h`: less than ~10 days -- This is problematic in the long run. You should take a look in the next 24-48 hours.
+* `long: 3d` and `short: 6h`: less than ~30 days -- (the entire window of the error budget) at this rate. This means that at the end of the next 30 days there won't be any error budget left at this rate. It's fine to leave this over the weekend and have someone take a look in the coming days at working hours.  
 
 _Example: If you have a 99% availability target this means that at the end of 30 days you're going to be below 99% at this rate._
 
