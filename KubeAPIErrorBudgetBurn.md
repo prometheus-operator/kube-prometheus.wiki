@@ -15,8 +15,8 @@ First check the labels `long` and `short`.
 
 First check the labels `long` and `short`.
 
-* `long: 1d` and `short: 2h`: less than ~10 days -- This is problematic in the long run. You should take a look in the next 24-48 hours.
-* `long: 3d` and `short: 6h`: less than ~30 days -- (the entire window of the error budget) at this rate. This means that at the end of the next 30 days there won't be any error budget left at this rate. It's fine to leave this over the weekend and have someone take a look in the coming days at working hours.  
+* `long: 1d` and `short: 2h`: less than **~10 days** -- This is problematic in the long run. You should take a look in the next 24-48 hours.
+* `long: 3d` and `short: 6h`: less than **~30 days** -- (the entire window of the error budget) at this rate. This means that at the end of the next 30 days there won't be any error budget left at this rate. It's fine to leave this over the weekend and have someone take a look in the coming days at working hours.  
 
 _Example: If you have a 99% availability target this means that at the end of 30 days you're going to be below 99% at this rate._
 
