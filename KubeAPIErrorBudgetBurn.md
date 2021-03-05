@@ -1,6 +1,6 @@
 # Impact
 The overall availability of your Kubernetes cluster isn't guaranteed anymore.  
-There may be too many errors returned by the APIServer and/or responses take too long for guarantee proper reconciliation.
+There may be **too many errors** returned by the APIServer and/or **responses take too long** for guarantee proper reconciliation.
 
 ## Critical
 
@@ -32,8 +32,65 @@ _Example: If you have a 99% availability target this means that at the end of 30
     1. Do you see an elevated error rate in reads or writes?
     1. Do you see too many slow requests in reads or writes?
 1. Run debugging queries in Prometheus or Grafana Explore to dig deeper.
+    1. If you don't see anything obvious with the error rates, it might be too many slow requests. [Check the queries below!](#example-queries-for-slow-requests)
 1. Maybe it's some dependency of the APIServer? etcd?
 
+### Example Queries for slow requests:
+
+Change the rate window according to your `long` label from the alert.  
+Make sure to update the alert threshold too, like `> 0.01` to `> 14.4 * 0.01` for exmaple.
+#### Slow Read Requests:
+
+If you don't any results back then there aren't too many slow requests - that's good.
+If you get results than you know what type of requests are too slow.
+
+Cluster scoped:
+```
+(
+sum(rate(apiserver_request_duration_seconds_bucket{job="apiserver",le="40",scope="cluster",verb=~"LIST|GET"}[1d]))
+- 
+sum(rate(apiserver_request_duration_seconds_count{job="apiserver",verb=~"LIST|GET"}[3d]))
+)
+/
+sum(rate(apiserver_request_total{job="apiserver",verb=~"LIST|GET"}[3d]))
+> 0.01
+```
+Namespace scoped:
+```
+(
+sum(rate(apiserver_request_duration_seconds_bucket{job="apiserver",le="5",scope="namespace",verb=~"LIST|GET"}[1d]))
+- 
+sum(rate(apiserver_request_duration_seconds_count{job="apiserver",verb=~"LIST|GET"}[3d]))
+)
+/
+sum(rate(apiserver_request_total{job="apiserver",verb=~"LIST|GET"}[3d]))
+> 0.01
+```
+
+Resource scoped:
+```
+(
+sum(rate(apiserver_request_duration_seconds_bucket{job="apiserver",le="1",scope=~"resource|",verb=~"LIST|GET"}[1d])) or vector(0)
+- 
+sum(rate(apiserver_request_duration_seconds_count{job="apiserver",verb=~"LIST|GET"}[3d]))
+)
+/
+sum(rate(apiserver_request_total{job="apiserver",verb=~"LIST|GET"}[3d]))
+> 0.01
+```
+
+#### Slow Write Requests
+
+```
+(
+sum(rate(apiserver_request_duration_seconds_count{job="apiserver",verb=~"POST|PUT|PATCH|DELETE"}[3d]))
+-
+sum(rate(apiserver_request_duration_seconds_bucket{job="apiserver",le="1",verb=~"POST|PUT|PATCH|DELETE"}[3d]))
+)
+/
+sum(rate(apiserver_request_total{job="apiserver",verb=~"POST|PUT|PATCH|DELETE"}[3d]))
+> 0.01
+```
 
 --- 
 Learn more about Multiple Burn Rate Alerts in the [SRE Workbook Chapter 5](https://sre.google/workbook/alerting-on-slos/#recommended_time_windows_and_burn_rates_f).
