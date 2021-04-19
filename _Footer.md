@@ -1,4 +1,4 @@
-This wiki is meant to provide runbooks for alerts shipped with kube-prometheus project.
+This wiki is primarily meant to provide runbooks for alerts shipped with kube-prometheus project.
 
 If you got directed to a blank page or you noticed there is something wrong with an already existing page don't hesitate to edit content.
 
