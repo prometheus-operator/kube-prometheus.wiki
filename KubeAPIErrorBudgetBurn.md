@@ -36,7 +36,7 @@ Change the rate window according to your `long` label from the alert.
 Make sure to update the alert threshold too, like `> 0.01` to `> 14.4 * 0.01` for exmaple.
 #### Slow Read Requests:
 
-If you don't any results back then there aren't too many slow requests - that's good.
+If you don't get any results back then there aren't too many slow requests - that's good.
 If you get results than you know what type of requests are too slow.
 
 Cluster scoped:
