@@ -8,5 +8,6 @@
   * [PrometheusBadConfig](https://github.com/prometheus-operator/kube-prometheus/wiki/PrometheusBadConfig)
   * [PrometheusDuplicateTimestamps](https://github.com/prometheus-operator/kube-prometheus/wiki/PrometheusDuplicateTimestamps)
   * [PrometheusOutOfOrderTimestamps](https://github.com/prometheus-operator/kube-prometheus/wiki/PrometheusOutOfOrderTimestamps)
+  * [PrometheusRuleFailures](https://github.com/prometheus-operator/kube-prometheus/wiki/PrometheusRuleFailures)
   * [TargetDown](https://github.com/prometheus-operator/kube-prometheus/wiki/TargetDown)
 
